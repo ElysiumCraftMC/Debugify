@@ -2,14 +2,14 @@ package dev.isxander.debugify.client.mixins.basic.mc162253;
 
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
-import com.llamalad7.mixinextras.injector.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.util.math.ChunkSectionPos;
 import net.minecraft.world.chunk.light.LightingProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@BugFix(id = "MC-162253", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, modConflicts = {"forgetmechunk", "phosphor", "starlight"})
+@BugFix(id = "MC-162253", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, modConflicts = {"forgetmechunk", "phosphor", "starlight"}, description = "Lag spike when crossing certain chunk borders")
 @Mixin(ClientPlayNetworkHandler.class)
 public class ClientPlayNetworkHandlerMixin {
     /**

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.Set;
 
-@BugFix(id = "MC-80859", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-80859", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Starting to drag item stacks over other compatible stacks makes the latter invisible until appearance change (stack size increases)")
 @Mixin(HandledScreen.class)
 public class HandledScreenMixin {
     /**

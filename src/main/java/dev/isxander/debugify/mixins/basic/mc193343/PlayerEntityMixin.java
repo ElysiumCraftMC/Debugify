@@ -7,7 +7,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@BugFix(id = "MC-193343", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-193343", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Soul Speed effect remains after switching to spectator mode")
 @Mixin(PlayerEntity.class)
 public class PlayerEntityMixin {
     @ModifyExpressionValue(method = "shouldRemoveSoulSpeedBoost", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/player/PlayerAbilities;flying:Z"))

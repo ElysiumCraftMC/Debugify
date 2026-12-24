@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
-@BugFix(id = "MC-200418", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-200418", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Cured baby zombie villagers stay as jockey variant")
 @Mixin(ZombieVillagerEntity.class)
 public class ZombieVillagerEntityMixin {
     @Inject(method = "finishConversion", at = @At("TAIL"), locals = LocalCapture.CAPTURE_FAILSOFT)

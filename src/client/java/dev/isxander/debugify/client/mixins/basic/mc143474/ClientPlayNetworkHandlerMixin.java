@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
-@BugFix(id = "MC-143474", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-143474", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Respawning causes your hotbar to reset to the first space")
 @Mixin(ClientPlayNetworkHandler.class)
 public class ClientPlayNetworkHandlerMixin {
     @Shadow @Final private MinecraftClient client;

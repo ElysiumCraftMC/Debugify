@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@BugFix(id = "MC-2025", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-2025", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Mobs going out of fenced areas/suffocate in blocks when loading chunks")
 @Mixin(Entity.class)
 public abstract class EntityMixin {
     @Shadow public abstract Box getBoundingBox();

@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@BugFix(id = "MC-135973", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, modConflicts = "ctrl-q")
+@BugFix(id = "MC-135973", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, modConflicts = "ctrl-q", description = "Can't hold Q to drop items rapidly from container inventories")
 @Mixin(HandledScreen.class)
 public class HandledScreenMixin extends Screen {
     protected HandledScreenMixin(Text title) {

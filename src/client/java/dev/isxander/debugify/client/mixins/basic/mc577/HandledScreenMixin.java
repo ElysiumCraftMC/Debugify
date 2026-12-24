@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
-@BugFix(id = "MC-577", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-577", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Mouse buttons block all inventory controls that are not default")
 @Mixin(HandledScreen.class)
 public abstract class HandledScreenMixin extends Screen {
     @Shadow protected abstract void onMouseClick(Slot slot, int slotId, int button, SlotActionType actionType);
@@ -32,7 +32,7 @@ public abstract class HandledScreenMixin extends Screen {
 
     @Inject(method = "mouseClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Util;getMeasuringTimeMs()J"), locals = LocalCapture.CAPTURE_FAILSOFT, cancellable = true)
     private void dropWithMouse(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir, boolean isPickItem, Slot hoveredSlot) {
-        if (client.options.dropKey.matchesMouse(button)) {
+        if (hoveredSlot != null && client.options.dropKey.matchesMouse(button)) {
             onMouseClick(hoveredSlot, hoveredSlot.id, hasControlDown() ? 1 : 0, SlotActionType.THROW);
             cir.setReturnValue(true);
         }

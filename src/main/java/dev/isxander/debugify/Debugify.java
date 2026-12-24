@@ -1,19 +1,22 @@
 package dev.isxander.debugify;
 
 import dev.isxander.debugify.config.DebugifyConfig;
+import dev.isxander.debugify.error.DebugifyErrorHandler;
 import dev.isxander.debugify.fixes.BugFix;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.spongepowered.asm.mixin.Mixins;
 
 import java.util.List;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 public class Debugify {
     public static final Logger LOGGER = LoggerFactory.getLogger("Debugify");
     public static final DebugifyConfig CONFIG = new DebugifyConfig();
-    public static boolean configWasDirty = false;
+    public static BooleanSupplier inMultiplayerWorld = () -> false;
 
     /**
      * Called from mixin plugin to manage
@@ -21,11 +24,11 @@ public class Debugify {
      */
     public static void onPreInitialize() {
         CONFIG.preload();
+        Mixins.registerErrorHandlerClass(DebugifyErrorHandler.class.getName());
     }
 
     public static void onInitialize() {
-        configWasDirty = !CONFIG.doesJsonHaveIdenticalKeys();
-        if (configWasDirty) {
+        if (!CONFIG.doesJsonHaveIdenticalKeys()) {
             LOGGER.info("Saving config because the loaded bug fixes are different to stored json.");
             CONFIG.save();
         }
@@ -41,5 +44,9 @@ public class Debugify {
 
     public static BugFix.Env getEnv() {
         return FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT ? BugFix.Env.CLIENT : BugFix.Env.SERVER;
+    }
+
+    public static boolean isGameplayFixesEnabled() {
+        return !inMultiplayerWorld.getAsBoolean() || CONFIG.gameplayFixesInMultiplayer;
     }
 }

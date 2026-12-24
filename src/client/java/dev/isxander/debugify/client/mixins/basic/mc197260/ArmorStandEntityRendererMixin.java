@@ -12,9 +12,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.LightType;
 import org.spongepowered.asm.mixin.Mixin;
 
-import java.util.stream.IntStream;
-
-@BugFix(id = "MC-197260", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-197260", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Armor Stand renders itself and armor dark if its head is in a solid block")
 @Mixin(ArmorStandEntityRenderer.class)
 public abstract class ArmorStandEntityRendererMixin extends LivingEntityRendererMixin<ArmorStandEntity, ArmorStandArmorEntityModel> {
 
@@ -29,12 +27,17 @@ public abstract class ArmorStandEntityRendererMixin extends LivingEntityRenderer
      */
     @Override
     public int modifyProvidedLightLevel(int providedLightLevel, ArmorStandEntity livingEntity, float f, float g, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider) {
-        return Math.max(providedLightLevel, IntStream.of(-1, 2, 3)
-                .map(operand -> {
-                    BlockPos pos = livingEntity.getBlockPos().add(0, operand, 0);
-                    return LightmapTextureManager.pack(livingEntity.world.getLightLevel(LightType.BLOCK, pos), livingEntity.world.getLightLevel(LightType.SKY, pos));
-                })
-                .max().orElse(providedLightLevel)
-        );
+        int blockLight = LightmapTextureManager.getBlockLightCoordinates(providedLightLevel);
+        int skyLight = LightmapTextureManager.getSkyLightCoordinates(providedLightLevel);
+        if (blockLight >= 15 || skyLight >= 15) {
+            return providedLightLevel;
+        }
+
+        for (int offset : new int[] { -1, 0, 2, 3 }) {
+            BlockPos pos = livingEntity.getBlockPos().add(0, offset, 0);
+            blockLight = Math.max(blockLight, livingEntity.world.getLightLevel(LightType.BLOCK, pos));
+            skyLight = Math.max(skyLight, livingEntity.world.getLightLevel(LightType.SKY, pos));
+        }
+        return LightmapTextureManager.pack(blockLight, skyLight);
     }
 }

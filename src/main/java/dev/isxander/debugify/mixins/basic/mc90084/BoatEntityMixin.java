@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@BugFix(id = "MC-90084", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-90084", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "When sitting in boats and boats with chest mobs legs penetrate the hull")
 @Mixin(BoatEntity.class)
 public class BoatEntityMixin {
     /**

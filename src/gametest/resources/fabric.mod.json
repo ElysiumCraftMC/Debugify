@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "debugify-test",
+  "version": "1.0.0",
+  "name": "Debugify (Game Test)",
+  "license": "LGPLv3",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "dev.isxander.debugify.test.client.ClientTestRunner"
+    ],
+    "fabric-gametest": [
+      "dev.isxander.debugify.test.ServerFixTests"
+    ],
+    "debugify": [
+      "dev.isxander.debugify.test.DebugifyApiTest"
+    ]
+  },
+  "depends": {
+    "debugify": "*"
+  }
+}

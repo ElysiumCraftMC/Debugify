@@ -10,7 +10,7 @@ import net.minecraft.util.Hand;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@BugFix(id = "MC-227169", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-227169", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "The main hand is broken when you hold a crossbow loaded into the secondary hand")
 @Mixin(PlayerEntityRenderer.class)
 public class PlayerEntityRendererMixin {
     @ModifyExpressionValue(method = "getArmPose", at = @At(value = "INVOKE", target = "Lnet/minecraft/item/CrossbowItem;isCharged(Lnet/minecraft/item/ItemStack;)Z"))

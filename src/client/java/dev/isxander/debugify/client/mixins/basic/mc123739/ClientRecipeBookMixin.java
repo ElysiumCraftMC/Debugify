@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 
-@BugFix(id = "MC-123739", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-123739", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Recipe book entries are not sorted in any meaningful manner. In fact, the order can even change randomly after a reload.")
 @Mixin(ClientRecipeBook.class)
 public abstract class ClientRecipeBookMixin {
     @Redirect(method = "reload", at = @At(value = "INVOKE", target = "Ljava/util/Map;forEach(Ljava/util/function/BiConsumer;)V", ordinal = 0))

@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@BugFix(id = "MC-124117", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-124117", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Teleporting to another dimension loses some client states")
 @Mixin(ServerPlayerEntity.class)
 public abstract class ServerPlayerEntityMixin extends PlayerEntity {
     @Shadow public ServerPlayNetworkHandler networkHandler;

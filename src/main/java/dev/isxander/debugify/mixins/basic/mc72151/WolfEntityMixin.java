@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@BugFix(id = "MC-72151", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-72151", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Snow Golem's snowballs damage wolves instead of pushing them")
 @Mixin(WolfEntity.class)
 public class WolfEntityMixin {
     @ModifyVariable(method = "damage", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/passive/TameableEntity;damage(Lnet/minecraft/entity/damage/DamageSource;F)Z", shift = At.Shift.BEFORE), ordinal = 0, argsOnly = true)

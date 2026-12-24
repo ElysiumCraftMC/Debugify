@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
  *
  * @author TheRandomLabs
  */
-@BugFix(id = "MC-111516", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-111516", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Player flickers/turns invisible when flying at high speeds")
 @Mixin(PlayerEntityRenderer.class)
 public final class PlayerEntityRendererMixin {
     @ModifyArg(method = "setupTransforms", at = @At(value = "INVOKE", target = "java/lang/Math.acos(D)D"))
