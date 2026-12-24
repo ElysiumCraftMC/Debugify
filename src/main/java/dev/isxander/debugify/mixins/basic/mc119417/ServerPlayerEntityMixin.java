@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@BugFix(id = "MC-119417", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-119417", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "A spectator can occupy a bed if they enter it and then are switched to spectator mode")
 @Mixin(ServerPlayerEntity.class)
 public abstract class ServerPlayerEntityMixin extends PlayerEntity {
     public ServerPlayerEntityMixin(World world, BlockPos pos, float yaw, GameProfile gameProfile, @Nullable PlayerPublicKey publicKey) {

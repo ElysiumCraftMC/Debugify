@@ -7,7 +7,7 @@ import net.minecraft.entity.passive.PufferfishEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@BugFix(id = "MC-155509", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-155509", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Dying puffed pufferfish can still sting players")
 @Mixin(PufferfishEntity.class)
 public class PufferfishEntityMixin {
     @ModifyExpressionValue(method = "onPlayerCollision", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/PlayerEntity;damage(Lnet/minecraft/entity/damage/DamageSource;F)Z"))

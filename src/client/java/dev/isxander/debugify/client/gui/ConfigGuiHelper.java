@@ -1,7 +1,7 @@
 package dev.isxander.debugify.client.gui;
 
-import dev.isxander.debugify.client.DebugifyClient;
 import dev.isxander.debugify.config.DebugifyConfig;
+import dev.isxander.debugify.error.DebugifyErrorHandler;
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
 import dev.isxander.yacl.api.*;
@@ -12,8 +12,10 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Language;
 
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class ConfigGuiHelper {
@@ -56,7 +58,8 @@ public class ConfigGuiHelper {
         config.getBugFixes().forEach((bug, enabled) -> {
             var conflicts = bug.getActiveConflicts().stream().map(id -> FabricLoader.getInstance().getModContainer(id).orElseThrow().getMetadata().getName()).toList();
             var satisfiesOS = bug.satisfiesOSRequirement();
-            var unavailable = !conflicts.isEmpty() || !satisfiesOS;
+            var errored = DebugifyErrorHandler.hasErrored(bug);
+            var unavailable = !conflicts.isEmpty() || !satisfiesOS || errored;
 
             var optionBuilder = Option.createBuilder(boolean.class)
                     .name(Text.of(bug.bugId()))
@@ -66,6 +69,8 @@ public class ConfigGuiHelper {
                             value -> config.getBugFixes().replace(bug, value)
                     )
                     .controller(opt -> new BooleanController(opt, state -> {
+                        if (errored)
+                            return Text.translatable("debugify.error.mixin_error.text").formatted(Formatting.RED);
                         if (unavailable)
                             return Text.translatable("debugify.fix.unavailable");
                         return state
@@ -75,11 +80,22 @@ public class ConfigGuiHelper {
                     .available(!unavailable)
                     .flag(OptionFlag.GAME_RESTART);
 
-            if (DebugifyClient.bugFixDescriptionCache.has(bug.bugId()))
-                optionBuilder.tooltip(Text.literal(DebugifyClient.bugFixDescriptionCache.get(bug.bugId())));
+            if (errored)
+                optionBuilder.tooltip(Text.translatable("debugify.error.mixin_error", bug.bugId()).formatted(Formatting.RED, Formatting.BOLD));
 
-            if (!conflicts.isEmpty())
-                optionBuilder.tooltip(Text.translatable("debugify.error.conflict", bug.bugId(), String.join(", ", conflicts)).formatted(Formatting.RED));
+            if (bug.description() != null)
+                optionBuilder.tooltip(Text.literal(bug.description()));
+
+            String fixExplanationKey = "debugify.fix_explanation." + bug.bugId().toLowerCase(Locale.ROOT);
+            if (Language.getInstance().hasTranslation(fixExplanationKey))
+                optionBuilder.tooltip(Text.translatable(fixExplanationKey).formatted(Formatting.GRAY));
+
+            String fixEffectKey = "debugify.fix_effect." + bug.bugId().toLowerCase(Locale.ROOT);
+            if (Language.getInstance().hasTranslation(fixEffectKey))
+                optionBuilder.tooltip(Text.translatable(fixEffectKey).formatted(Formatting.GOLD));
+
+            for (String conflictMod : conflicts)
+                optionBuilder.tooltip(Text.translatable("debugify.error.conflict", bug.bugId(), conflictMod).formatted(Formatting.RED));
 
             if (!satisfiesOS)
                 optionBuilder.tooltip(Text.translatable("debugify.error.os", bug.bugId(), Text.translatable(bug.requiredOs().getDisplayName())).formatted(Formatting.RED));

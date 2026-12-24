@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@BugFix(id = "MC-151412", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-151412", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "\"Edit Server Info\" window does not focus \"Server Name\" text field automatically")
 @Mixin(AddServerScreen.class)
 public class AddServerScreenMixin extends Screen {
     protected AddServerScreenMixin(Text title) {

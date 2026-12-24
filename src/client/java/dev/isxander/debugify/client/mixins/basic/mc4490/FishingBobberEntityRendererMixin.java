@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
-@BugFix(id = "MC-4490", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-4490", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Fishing line not attached to fishing rod in third person while crouching")
 @Mixin(FishingBobberEntityRenderer.class)
 public class FishingBobberEntityRendererMixin {
     @ModifyConstant(method = "render", constant = @Constant(floatValue = -0.1875F))

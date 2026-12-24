@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.List;
 
-@BugFix(id = "MC-112730", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-112730", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Beacon beam and structure block render twice per frame")
 @Mixin(targets = "net.minecraft.client.render.chunk.ChunkBuilder$BuiltChunk$RebuildTask")
 public class ChunkBuilderBuiltChunkRebuildTaskMixin {
     /**

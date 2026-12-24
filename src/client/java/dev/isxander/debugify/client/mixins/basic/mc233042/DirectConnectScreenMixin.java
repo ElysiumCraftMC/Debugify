@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-@BugFix(id = "MC-233042", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-233042", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Server Address field isn't focused when Direct Connection menu is opened")
 @Mixin(DirectConnectScreen.class)
 public class DirectConnectScreenMixin {
     /**

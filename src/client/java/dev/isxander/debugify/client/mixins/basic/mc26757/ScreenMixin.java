@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-@BugFix(id = "MC-26757", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, modConflicts = "tooltipfix")
+@BugFix(id = "MC-26757", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, modConflicts = "tooltipfix", description = "Large item tooltips can get cut off at the edges of the screen")
 @Mixin(Screen.class)
 public class ScreenMixin {
     @Shadow public int width;

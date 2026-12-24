@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@BugFix(id = "MC-121903", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-121903", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Command block minecarts do not save execution cooldown to NBT")
 @Mixin(CommandBlockMinecartEntity.class)
 public class CommandBlockMinecartEntityMixin {
     @Shadow private int lastExecuted;

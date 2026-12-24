@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *
  * @author j-tai
  */
-@BugFix(id = "MC-140646", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-140646", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Text fields don't scroll while selecting text with Shift")
 @Mixin(TextFieldWidget.class)
 public abstract class TextFieldWidgetMixin {
     @Shadow

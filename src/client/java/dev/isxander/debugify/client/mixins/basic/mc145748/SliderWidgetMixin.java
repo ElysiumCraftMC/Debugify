@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@BugFix(id = "MC-145748", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-145748", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "Clicking a settings button when there's a slider under the mouse in the next screen plays the click sound twice")
 @Mixin(SliderWidget.class)
 public class SliderWidgetMixin {
     @Unique

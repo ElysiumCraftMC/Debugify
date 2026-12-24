@@ -9,7 +9,7 @@ plugins {
 
     id("com.modrinth.minotaur") version "2.4.+"
     id("me.hypherionmc.cursegradle") version "2.+"
-    id("com.github.breadmoirai.github-release") version "2.+"
+    id("com.github.breadmoirai.github-release") version "2.4.1"
     id("io.github.p03w.machete") version "1.+"
     `maven-publish`
 
@@ -17,7 +17,7 @@ plugins {
 }
 
 group = "dev.isxander"
-version = "2.8.0"
+version = "2.9.0"
 
 loom {
     splitEnvironmentSourceSets()
@@ -25,6 +25,36 @@ loom {
         register("debugify") {
             sourceSet(sourceSets["main"])
             sourceSet(sourceSets["client"])
+        }
+    }
+    accessWidenerPath.set(file("src/main/resources/debugify.accesswidener"))
+}
+
+val gametest by sourceSets.registering {
+    compileClasspath += sourceSets.main.get().compileClasspath + sourceSets["client"].compileClasspath
+    runtimeClasspath += sourceSets.main.get().runtimeClasspath + sourceSets["client"].runtimeClasspath
+}
+
+loom {
+    createRemapConfigurations(gametest.get())
+
+    runs {
+        register("gametest") {
+            server()
+            name("Game Test")
+            source(gametest.get())
+            runDir("run/gametest")
+            vmArg("-Dfabric-api.gametest")
+            vmArg("-Dfabric-api.gametest.report-file=junit.xml")
+        }
+        register("clientTest") {
+            client()
+            name("Client Test")
+            source(gametest.get())
+            runDir("run/clientTest")
+            vmArg("-Ddebugify.clientTest=true")
+            vmArg("-Ddebugify.forceMacFixes=true")
+            vmArg("-Ddebugify.forceLinuxFixes=true")
         }
     }
 }
@@ -49,9 +79,10 @@ dependencies {
 
     modImplementation("net.fabricmc:fabric-loader:$fabricLoaderVersion")
 
-    "com.github.llamalad7:mixinextras:$mixinExtrasVersion".let {
+    "io.github.llamalad7:mixinextras-fabric:$mixinExtrasVersion".let {
         implementation(it)
         annotationProcessor(it)
+        "clientAnnotationProcessor"(it)
         include(it)
     }
 
@@ -61,6 +92,10 @@ dependencies {
 
     //modRuntimeOnly("net.fabricmc.fabric-api:fabric-api:$fabricApiVersion")
     modImplementation(fabricApi.module("fabric-resource-loader-v0", fabricApiVersion))
+
+    "gametestImplementation"(sourceSets.main.get().output)
+    "gametestImplementation"(sourceSets["client"].output)
+    "modGametestImplementation"(fabricApi.module("fabric-gametest-api-v1", fabricApiVersion))
 }
 
 tasks.withType<JavaCompile> {

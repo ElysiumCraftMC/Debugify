@@ -1,6 +1,6 @@
 package dev.isxander.debugify.mixins.basic.mc93018;
 
-import com.llamalad7.mixinextras.injector.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import dev.isxander.debugify.fixes.BugFix;
 import dev.isxander.debugify.fixes.FixCategory;
 import net.minecraft.entity.passive.AnimalEntity;
@@ -9,7 +9,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@BugFix(id = "MC-93018", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-93018", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Wild wolves show breeding hearts but do not breed")
 @Mixin(AnimalEntity.class)
 public class AnimalEntityMixin {
     /**

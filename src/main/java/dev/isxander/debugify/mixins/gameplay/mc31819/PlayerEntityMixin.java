@@ -11,7 +11,7 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@BugFix(id = "MC-31819", category = FixCategory.GAMEPLAY, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-31819", category = FixCategory.GAMEPLAY, env = BugFix.Env.SERVER, description = "Hunger saturation depletes on Peaceful")
 @Mixin(PlayerEntity.class)
 public abstract class PlayerEntityMixin extends LivingEntity {
     protected PlayerEntityMixin(EntityType<? extends LivingEntity> entityType, World world) {

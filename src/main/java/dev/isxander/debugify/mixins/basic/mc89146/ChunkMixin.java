@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
-@BugFix(id = "MC-89146", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-89146", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Pistons forget update when being reloaded")
 @Mixin(Chunk.class)
 public class ChunkMixin {
     @ModifyExpressionValue(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/google/common/collect/Maps;newHashMap()Ljava/util/HashMap;", ordinal = 3))

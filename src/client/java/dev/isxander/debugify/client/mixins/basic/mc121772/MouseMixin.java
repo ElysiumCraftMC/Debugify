@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@BugFix(id = "MC-121772", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, modConflicts = { "mcmouser", "shift-scroll-fix" }, os = OS.MAC)
+@BugFix(id = "MC-121772", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, modConflicts = { "mcmouser", "shift-scroll-fix" }, os = OS.MAC, description = "Can't scroll while holding SHIFT on macOS")
 @Mixin(Mouse.class)
 public class MouseMixin {
     /**

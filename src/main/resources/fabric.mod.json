@@ -22,9 +22,6 @@
     "client": [
       "dev.isxander.debugify.client.DebugifyClient::onInitializeClient"
     ],
-    "preLaunch": [
-      "com.llamalad7.mixinextras.MixinExtrasBootstrap::init"
-    ],
     "modmenu": [
       "dev.isxander.debugify.client.integrations.ModMenuIntegration"
     ]
@@ -36,8 +33,9 @@
       "environment": "client"
     }
   ],
+  "accessWidener": "debugify.accesswidener",
   "depends": {
-    "fabricloader": ">=0.14.0",
+    "fabricloader": ">=0.14.25",
     "minecraft": ["1.19.1", "1.19.2"],
     "java": ">=17",
     "fabric-resource-loader-v0": "*"

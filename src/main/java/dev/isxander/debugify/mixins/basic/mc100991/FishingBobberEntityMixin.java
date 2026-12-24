@@ -11,16 +11,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@BugFix(id = "MC-100991", category = FixCategory.BASIC, env = BugFix.Env.SERVER)
+@BugFix(id = "MC-100991", category = FixCategory.BASIC, env = BugFix.Env.SERVER, description = "Killing entities with a fishing rod doesn't count as a kill")
 @Mixin(FishingBobberEntity.class)
-public abstract class FishingBobberEntityMixin extends ProjectileEntityMixin {
+public class FishingBobberEntityMixin {
     /**
      * notifies the combat tracker
      */
     @Inject(method = "pullHookedEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;setVelocity(Lnet/minecraft/util/math/Vec3d;)V"))
     private void onPullEntity(Entity entity, CallbackInfo ci) {
         if (entity instanceof LivingEntity livingEntity) {
-            livingEntity.getDamageTracker().onDamage(DamageSource.thrownProjectile((FishingBobberEntity)(Object)this, getOwner()), livingEntity.getHealth(), 0f);
+            FishingBobberEntity bobber = (FishingBobberEntity) (Object) this;
+            livingEntity.getDamageTracker().onDamage(DamageSource.thrownProjectile(bobber, bobber.getOwner()), livingEntity.getHealth(), 0f);
         }
     }
 }

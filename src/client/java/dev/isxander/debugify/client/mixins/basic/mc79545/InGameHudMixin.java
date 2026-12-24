@@ -8,7 +8,7 @@ import net.minecraft.util.math.MathHelper;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@BugFix(id = "MC-79545", category = FixCategory.BASIC, env = BugFix.Env.CLIENT)
+@BugFix(id = "MC-79545", category = FixCategory.BASIC, env = BugFix.Env.CLIENT, description = "The experience bar disappears when too many levels are given to the player")
 @Mixin(InGameHud.class)
 public class InGameHudMixin {
     /**
